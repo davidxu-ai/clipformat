@@ -2,6 +2,7 @@
 import * as ajustes from "./ajustes.js";
 import { prepararAsistente, reiniciarAsistente } from "./asistente.js";
 import { activas, alCambiar, estado, peticion, reiniciar } from "./estado.js";
+import { ocupada, prepararPortada, reiniciarPortada } from "./portada.js";
 import { pintarResultado, preferencias } from "./resultado.js";
 import { $, $$, avisar, el, json, pedir } from "./util.js";
 
@@ -90,9 +91,7 @@ async function reanalizar(cambios) {
 const borrarSesion = (id, extra = {}) => fetch(`/api/sesiones/${id}`, { method: "DELETE", ...extra }).catch(() => {});
 
 async function subir(datos) {
-  const botones = $$("#formulario button");
-  botones.forEach((b) => { b.disabled = true; });
-  $("#formulario .grande").textContent = "Analizando…";
+  ocupada(true);
   avisar("");
   try {
     const sesion = await pedir("/api/sesiones", { method: "POST", body: datos });
@@ -114,8 +113,7 @@ async function subir(datos) {
   } catch (error) {
     avisar(error.message);
   } finally {
-    botones.forEach((b) => { b.disabled = false; });
-    $("#formulario .grande").textContent = "Revisar mi archivo";
+    ocupada(false);
   }
 }
 
@@ -129,8 +127,7 @@ function volverAlInicio(preguntar = true) {
   controlador?.abort();
   turno += 1;
   reiniciarAsistente();
-  $("#formulario").reset();
-  $("#nombre-elegido").textContent = "Arrastra aquí tu archivo o pulsa para elegirlo";
+  reiniciarPortada();
   $("#taller").hidden = true;
   $("#portada").hidden = false;
   $(".barra nav").hidden = false;
@@ -138,27 +135,6 @@ function volverAlInicio(preguntar = true) {
 }
 
 // --- Eventos -----------------------------------------------------------------
-
-function prepararPortada() {
-  const zona = $("#zona");
-  const entrada = $("#formulario").elements.archivo;
-  entrada.onchange = () => {
-    zona.classList.remove("encima");
-    if (entrada.files.length) $("#nombre-elegido").textContent = entrada.files[0].name;
-  };
-  zona.ondragenter = () => zona.classList.add("encima");
-  zona.ondragleave = (e) => { if (!zona.contains(e.relatedTarget)) zona.classList.remove("encima"); };
-  zona.ondrop = () => zona.classList.remove("encima");
-  $("#formulario").onsubmit = (e) => { e.preventDefault(); subir(new FormData(e.target)); };
-  $("#probar").onclick = async () => {
-    const datos = new FormData();
-    datos.set("archivo", await (await fetch("/static/ejemplo.csv")).blob(), "ejemplo.csv");
-    subir(datos);
-  };
-  $("#limite").textContent = `CSV o Excel (.xlsx), hasta ${estado.config.limites.mb} MB`;
-  $("#lista-tipos").replaceChildren(...estado.config.tipos.filter((t) => t.ejemplo).map((t) =>
-    el("div", {}, el("dt", { textContent: t.etiqueta }), el("dd", { textContent: t.ejemplo }))));
-}
 
 function prepararPestanas() {
   const pestanas = $$('[role="tab"]');
@@ -228,7 +204,7 @@ function prepararTaller() {
 
 try {
   estado.config = await pedir("/api/config");
-  prepararPortada();
+  prepararPortada({ config: estado.config, alElegir: subir });
   prepararTaller();
   await prepararAsistente();
   document.body.dataset.lista = "si";

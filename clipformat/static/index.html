@@ -3,27 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clipformat: ordena tu hoja de cálculo sin repasarla celda a celda</title>
+  <title>Clipformat: ordena tu Excel o CSV</title>
   <meta name="description" content="Unifica fechas, nombres, DNI, importes y más en tus archivos Excel y CSV.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23165b4a'/%3E%3Cpath d='M8 11h16M8 21h16' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M8 16h16' stroke='%23ffe14d' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232456e6'/%3E%3Cpath d='M8 10h16M8 22h10' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M8 16h16' stroke='%23ffd93d' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-fecha" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h2M14 14h2"/></symbol>
+    <symbol id="i-persona" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 5.4-1.6 6 0M15 10h3M15 14h3"/></symbol>
+    <symbol id="i-dinero" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4.5 4.5 0 1 0 0 7M6.5 11h6M6.5 13.5h5"/></symbol>
+    <symbol id="i-lugar" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-contacto" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></symbol>
+    <symbol id="i-lista" viewBox="0 0 24 24"><path d="M10 7h10M10 12h10M10 17h10M4 7l1 1 2-2M4 12l1 1 2-2M4 17l1 1 2-2"/></symbol>
+    <symbol id="i-duplicado" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-ia" viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M12 7.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></symbol>
+    <symbol id="i-archivo" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-subida" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></symbol>
+    <symbol id="i-descarga" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  </svg>
+
   <header class="barra">
     <div class="ancho">
       <a class="marca" href="/" id="ir-inicio">
-        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#165b4a"/><path d="M8 11h16M8 21h16" stroke="#fff" stroke-width="3"/><path d="M8 16h16" stroke="#ffe14d" stroke-width="5"/></svg>
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2456e6"/><path d="M8 10h16M8 22h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M8 16h16" stroke="#ffd93d" stroke-width="4" stroke-linecap="round"/></svg>
         Clipformat
       </a>
       <nav aria-label="Secciones">
-        <a href="#como">Cómo funciona</a>
         <a href="#tipos">Qué corrige</a>
+        <a href="#como">Cómo funciona</a>
         <a href="#planes">Planes</a>
         <a href="#privacidad">Privacidad</a>
       </nav>
-      <button type="button" class="boton secundario" id="boton-plan">Activar Pro</button>
+      <div class="acciones-barra">
+        <button type="button" class="boton neutro" id="boton-plan">Activar Pro</button>
+        <button type="button" class="boton" data-elegir>Subir archivo</button>
+      </div>
     </div>
   </header>
 
@@ -32,25 +50,49 @@
   <div id="contenido">
     <!-- Portada -->
     <main id="portada">
-      <section class="ancho heroe">
-        <div>
-          <h1>Ordena tu hoja de cálculo sin repasarla celda a celda</h1>
-          <p class="entrada">Sube un archivo, revisa lo que Clipformat propone corregir y descárgalo con las fechas, los nombres, los DNI y los importes escritos siempre igual. Nada cambia sin que lo veas.</p>
+      <section class="heroe">
+        <div class="ancho">
+          <h1>Ordena tu Excel o CSV en un momento</h1>
+          <p class="entrada">Unifica fechas, nombres, DNI e importes. Revisas cada cambio antes de descargar.</p>
           <form id="formulario">
-            <label class="soltar" id="zona">
-              <input type="file" name="archivo" accept=".csv,.tsv,.txt,.xlsx,.xlsm" required>
-              <strong id="nombre-elegido">Arrastra aquí tu archivo o pulsa para elegirlo</strong>
-              <span id="limite">CSV o Excel (.xlsx)</span>
-            </label>
-            <details class="receta">
-              <summary>Tengo una receta guardada de otra vez</summary>
-              <input type="file" name="receta" accept=".json" aria-label="Archivo de receta">
-            </details>
-            <div class="acciones">
-              <button class="boton grande">Revisar mi archivo</button>
+            <div class="soltar" id="zona">
+              <input type="file" name="archivo" class="oculto" accept=".csv,.tsv,.txt,.xlsx,.xlsm" tabindex="-1" aria-hidden="true">
+              <button type="button" class="boton enorme" id="elegir">
+                <svg class="icono" aria-hidden="true"><use href="#i-subida"/></svg>
+                <span id="nombre-elegido">Seleccionar archivo</span>
+              </button>
+              <p class="pista">o arrástralo aquí</p>
+              <p class="nota" id="limite">CSV o Excel (.xlsx)</p>
+            </div>
+            <input type="file" name="receta" class="oculto" accept=".json" tabindex="-1" aria-hidden="true">
+            <div class="opciones-subida">
               <button type="button" class="boton enlace" id="probar">Probar con un ejemplo</button>
+              <button type="button" class="boton enlace" id="elegir-receta">Usar una receta guardada</button>
+              <span id="receta-elegida" hidden><span></span> <button type="button" class="boton enlace" id="quitar-receta">Quitar</button></span>
             </div>
           </form>
+          <ul class="garantias">
+            <li><svg class="icono" aria-hidden="true"><use href="#i-ok"/></svg>Tu archivo original no cambia</li>
+            <li><svg class="icono" aria-hidden="true"><use href="#i-ok"/></svg>Nada se aplica sin que lo veas</li>
+            <li><svg class="icono" aria-hidden="true"><use href="#i-ok"/></svg>Se borra tras una hora sin uso</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="bloque banda" id="tipos">
+        <div class="ancho">
+          <h2>Qué puedes ordenar</h2>
+          <p class="subtitulo">Sube el archivo y Clipformat detecta solo qué guarda cada columna.</p>
+          <div class="tarjetas" id="lista-tipos"></div>
+        </div>
+      </section>
+
+      <section class="ancho bloque destacado-demo">
+        <div>
+          <h2>Ves cada cambio antes de descargar</h2>
+          <p>Las celdas corregidas aparecen resaltadas. Marca o desmarca cualquier corrección y la tabla se actualiza al momento.</p>
+          <p>Lo dudoso queda sin marcar para que decidas tú, y lo que no se entiende se avisa sin tocarlo.</p>
+          <button type="button" class="boton" data-elegir>Revisar mi archivo</button>
         </div>
         <figure class="demo" aria-label="Ejemplo de una tabla antes y después">
           <figcaption>Antes</figcaption>
@@ -74,42 +116,39 @@
         </figure>
       </section>
 
-      <section class="ancho bloque" id="como">
-        <h2>Cómo funciona</h2>
-        <ol class="pasos">
-          <li><h3>Sube el archivo</h3><p>Clipformat lee todas las columnas y reconoce qué tipo de dato guarda cada una. Tu original no se modifica.</p></li>
-          <li><h3>Decide los cambios</h3><p>Las correcciones seguras vienen marcadas. Las dudosas esperan tu visto bueno. Ves el resultado al momento.</p></li>
-          <li><h3>Descarga</h3><p>Excel con fechas e importes que puedes sumar y ordenar, o CSV. Con un informe de cada celda cambiada.</p></li>
-        </ol>
-      </section>
-
-      <section class="ancho bloque" id="tipos">
-        <h2>Qué corrige</h2>
-        <p>Además de estos tipos de dato, detecta el mismo valor escrito de varias formas, erratas, columnas repetidas y filas duplicadas.</p>
-        <dl class="registro" id="lista-tipos"></dl>
+      <section class="bloque banda" id="como">
+        <div class="ancho">
+          <h2>Cómo funciona</h2>
+          <ol class="pasos">
+            <li><h3>Sube el archivo</h3><p>Un CSV o un Excel. Se leen todas las columnas y tu original no se modifica.</p></li>
+            <li><h3>Decide los cambios</h3><p>Las correcciones seguras vienen marcadas. Arriba ajustas, abajo ves cómo queda.</p></li>
+            <li><h3>Descarga</h3><p>Excel o CSV, con un informe de cada celda cambiada.</p></li>
+          </ol>
+        </div>
       </section>
 
       <section class="ancho bloque" id="planes">
         <h2>Planes</h2>
+        <p class="subtitulo">Limpiar y descargar es gratis. Pro añade el asistente de IA.</p>
         <div class="planes">
           <div class="plan">
             <h3>Gratis</h3>
             <p class="precio">0 €</p>
             <ul>
-              <li>Detección y corrección de todos los tipos de dato</li>
+              <li>Todos los tipos de dato</li>
               <li>Cambios manuales con vista previa</li>
-              <li>Descarga en Excel o CSV e informe de cambios</li>
-              <li>Recetas para repetir la limpieza el mes que viene</li>
+              <li>Descarga en Excel o CSV e informe</li>
+              <li>Recetas para repetir la limpieza</li>
             </ul>
-            <a class="boton secundario" href="#contenido">Subir un archivo</a>
+            <button type="button" class="boton neutro" data-elegir>Subir un archivo</button>
           </div>
-          <div class="plan destacado">
-            <h3>Pro</h3>
+          <div class="plan pro">
+            <h3>Pro <span class="sello">IA</span></h3>
             <p class="precio" id="precio-pro">Precio a consultar</p>
             <ul>
               <li>Todo lo del plan Gratis</li>
               <li><strong>Asistente de IA:</strong> pide los cambios con tus palabras</li>
-              <li>Tú revisas cada propuesta antes de añadirla</li>
+              <li>Revisas cada propuesta antes de añadirla</li>
             </ul>
             <div class="acciones">
               <a class="boton" id="contratar" target="_blank" rel="noopener" hidden>Contratar Pro</a>
@@ -119,26 +158,37 @@
         </div>
       </section>
 
-      <section class="ancho bloque" id="privacidad">
+      <section class="ancho bloque estrecho" id="privacidad">
         <h2>Privacidad</h2>
-        <dl class="faq">
-          <dt>¿Qué pasa con mi archivo?</dt>
-          <dd>Se procesa en el servidor y no se guarda de forma permanente: se elimina tras una hora sin uso o cuando pulses «Cambiar de archivo».</dd>
-          <dt>¿Qué recibe el asistente de IA?</dt>
-          <dd>Solo si lo usas: los nombres y tipos de las columnas, el número de filas y lo que escribas en el chat, que se envían a la API de Claude (Anthropic). Las filas no se envían. Puedes autorizar además las listas de valores de las columnas que, por su nombre, no parecen personales. Antes de enviar puedes ver exactamente qué se manda.</dd>
-          <dt>¿Puedo usarlo con datos de mi organización?</dt>
-          <dd>Consulta antes a quien lleve la protección de datos. Los archivos con datos personales requieren que el tratamiento esté autorizado.</dd>
-        </dl>
+        <div class="faq">
+          <details>
+            <summary>¿Qué pasa con mi archivo?</summary>
+            <p>Se procesa en el servidor y no se guarda de forma permanente: se elimina tras una hora sin uso o cuando pulses «Cambiar de archivo».</p>
+          </details>
+          <details>
+            <summary>¿Qué recibe el asistente de IA?</summary>
+            <p>Solo si lo usas: los nombres y tipos de las columnas, el número de filas y lo que escribas en el chat, que se envían a la API de Claude (Anthropic). Las filas no se envían. Puedes autorizar además las listas de valores de las columnas que, por su nombre, no parecen personales. Antes de enviar puedes ver exactamente qué se manda.</p>
+          </details>
+          <details>
+            <summary>¿Puedo usarlo con datos de mi organización?</summary>
+            <p>Consulta antes a quien lleve la protección de datos. Los archivos con datos personales requieren que el tratamiento esté autorizado.</p>
+          </details>
+        </div>
       </section>
 
       <footer class="pie">
-        <div class="ancho"><strong>Clipformat</strong><span>Datos coherentes para el trabajo de oficina.</span></div>
+        <div class="ancho">
+          <div><strong>Clipformat</strong><p>Datos coherentes para el trabajo de oficina.</p></div>
+          <div><strong>Producto</strong><a href="#tipos">Qué corrige</a><a href="#como">Cómo funciona</a><a href="#planes">Planes</a></div>
+          <div><strong>Ayuda</strong><a href="#privacidad">Privacidad</a></div>
+        </div>
       </footer>
     </main>
 
     <!-- Mesa de trabajo -->
     <main id="taller" hidden>
       <div class="ancho archivo">
+        <svg class="icono grande" aria-hidden="true"><use href="#i-archivo"/></svg>
         <div>
           <h1 id="nombre-archivo"></h1>
           <p id="datos-archivo"></p>
@@ -215,11 +265,11 @@
           <a class="boton secundario" data-descarga="receta">Guardar receta</a>
           <a class="boton secundario" data-descarga="informe">Informe</a>
           <a class="boton secundario" data-descarga="csv">CSV</a>
-          <a class="boton" data-descarga="xlsx">Descargar Excel</a>
+          <a class="boton destacado" data-descarga="xlsx"><svg class="icono" aria-hidden="true"><use href="#i-descarga"/></svg>Descargar Excel</a>
         </div>
       </div>
 
-      <button type="button" class="boton flotante" id="abrir-asistente" aria-controls="asistente" aria-expanded="false">Asistente de IA <span class="sello">Pro</span></button>
+      <button type="button" class="boton flotante" id="abrir-asistente" aria-controls="asistente" aria-expanded="false" aria-label="Asistente de IA, plan Pro"><span><span class="largo">Asistente de </span>IA</span> <span class="sello">Pro</span></button>
     </main>
   </div>
 
