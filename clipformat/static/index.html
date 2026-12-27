@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clipformat: ordena tu hoja de cálculo sin repasarla celda a celda</title>
+  <meta name="description" content="Unifica fechas, nombres, DNI, importes y más en tus archivos Excel y CSV.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23165b4a'/%3E%3Cpath d='M8 11h16M8 21h16' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M8 16h16' stroke='%23ffe14d' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="ancho">
+      <a class="marca" href="/" id="ir-inicio">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#165b4a"/><path d="M8 11h16M8 21h16" stroke="#fff" stroke-width="3"/><path d="M8 16h16" stroke="#ffe14d" stroke-width="5"/></svg>
+        Clipformat
+      </a>
+      <nav aria-label="Secciones">
+        <a href="#como">Cómo funciona</a>
+        <a href="#tipos">Qué corrige</a>
+        <a href="#planes">Planes</a>
+        <a href="#privacidad">Privacidad</a>
+      </nav>
+      <button type="button" class="boton secundario" id="boton-plan">Activar Pro</button>
+    </div>
+  </header>
+
+  <p id="mensaje" role="alert" hidden></p>
+
+  <div id="contenido">
+    <!-- Portada -->
+    <main id="portada">
+      <section class="ancho heroe">
+        <div>
+          <h1>Ordena tu hoja de cálculo sin repasarla celda a celda</h1>
+          <p class="entrada">Sube un archivo, revisa lo que Clipformat propone corregir y descárgalo con las fechas, los nombres, los DNI y los importes escritos siempre igual. Nada cambia sin que lo veas.</p>
+          <form id="formulario">
+            <label class="soltar" id="zona">
+              <input type="file" name="archivo" accept=".csv,.tsv,.txt,.xlsx,.xlsm" required>
+              <strong id="nombre-elegido">Arrastra aquí tu archivo o pulsa para elegirlo</strong>
+              <span id="limite">CSV o Excel (.xlsx)</span>
+            </label>
+            <details class="receta">
+              <summary>Tengo una receta guardada de otra vez</summary>
+              <input type="file" name="receta" accept=".json" aria-label="Archivo de receta">
+            </details>
+            <div class="acciones">
+              <button class="boton grande">Revisar mi archivo</button>
+              <button type="button" class="boton enlace" id="probar">Probar con un ejemplo</button>
+            </div>
+          </form>
+        </div>
+        <figure class="demo" aria-label="Ejemplo de una tabla antes y después">
+          <figcaption>Antes</figcaption>
+          <table>
+            <thead><tr><th>Nombre</th><th>Alta</th><th>Activo</th><th>Cuota</th></tr></thead>
+            <tbody>
+              <tr><td>GARCÍA, ANA</td><td>3-mar-25</td><td>1</td><td>1.250€</td></tr>
+              <tr><td>Pérez,  Luis</td><td>2025/04/01</td><td>True</td><td>980,5</td></tr>
+              <tr><td>sanz, eva</td><td>45901</td><td>s</td><td>1100 EUR</td></tr>
+            </tbody>
+          </table>
+          <figcaption>Después</figcaption>
+          <table>
+            <thead><tr><th>Nombre</th><th>Alta</th><th>Activo</th><th>Cuota</th></tr></thead>
+            <tbody>
+              <tr><td><mark>García, Ana</mark></td><td><mark>03/03/2025</mark></td><td><mark>Sí</mark></td><td><mark>1250,00</mark></td></tr>
+              <tr><td><mark>Pérez, Luis</mark></td><td><mark>01/04/2025</mark></td><td><mark>Sí</mark></td><td><mark>980,50</mark></td></tr>
+              <tr><td><mark>Sanz, Eva</mark></td><td><mark>01/09/2025</mark></td><td><mark>Sí</mark></td><td><mark>1100,00</mark></td></tr>
+            </tbody>
+          </table>
+        </figure>
+      </section>
+
+      <section class="ancho bloque" id="como">
+        <h2>Cómo funciona</h2>
+        <ol class="pasos">
+          <li><h3>Sube el archivo</h3><p>Clipformat lee todas las columnas y reconoce qué tipo de dato guarda cada una. Tu original no se modifica.</p></li>
+          <li><h3>Decide los cambios</h3><p>Las correcciones seguras vienen marcadas. Las dudosas esperan tu visto bueno. Ves el resultado al momento.</p></li>
+          <li><h3>Descarga</h3><p>Excel con fechas e importes que puedes sumar y ordenar, o CSV. Con un informe de cada celda cambiada.</p></li>
+        </ol>
+      </section>
+
+      <section class="ancho bloque" id="tipos">
+        <h2>Qué corrige</h2>
+        <p>Además de estos tipos de dato, detecta el mismo valor escrito de varias formas, erratas, columnas repetidas y filas duplicadas.</p>
+        <dl class="registro" id="lista-tipos"></dl>
+      </section>
+
+      <section class="ancho bloque" id="planes">
+        <h2>Planes</h2>
+        <div class="planes">
+          <div class="plan">
+            <h3>Gratis</h3>
+            <p class="precio">0 €</p>
+            <ul>
+              <li>Detección y corrección de todos los tipos de dato</li>
+              <li>Cambios manuales con vista previa</li>
+              <li>Descarga en Excel o CSV e informe de cambios</li>
+              <li>Recetas para repetir la limpieza el mes que viene</li>
+            </ul>
+            <a class="boton secundario" href="#contenido">Subir un archivo</a>
+          </div>
+          <div class="plan destacado">
+            <h3>Pro</h3>
+            <p class="precio" id="precio-pro">Precio a consultar</p>
+            <ul>
+              <li>Todo lo del plan Gratis</li>
+              <li><strong>Asistente de IA:</strong> pide los cambios con tus palabras</li>
+              <li>Tú revisas cada propuesta antes de añadirla</li>
+            </ul>
+            <div class="acciones">
+              <a class="boton" id="contratar" target="_blank" rel="noopener" hidden>Contratar Pro</a>
+              <button type="button" class="boton secundario" data-abrir-pro>Tengo una clave</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ancho bloque" id="privacidad">
+        <h2>Privacidad</h2>
+        <dl class="faq">
+          <dt>¿Qué pasa con mi archivo?</dt>
+          <dd>Se procesa en el servidor y no se guarda de forma permanente: se elimina tras una hora sin uso o cuando pulses «Cambiar de archivo».</dd>
+          <dt>¿Qué recibe el asistente de IA?</dt>
+          <dd>Solo si lo usas: los nombres y tipos de las columnas, el número de filas y lo que escribas en el chat, que se envían a la API de Claude (Anthropic). Las filas no se envían. Puedes autorizar además las listas de valores de las columnas que, por su nombre, no parecen personales. Antes de enviar puedes ver exactamente qué se manda.</dd>
+          <dt>¿Puedo usarlo con datos de mi organización?</dt>
+          <dd>Consulta antes a quien lleve la protección de datos. Los archivos con datos personales requieren que el tratamiento esté autorizado.</dd>
+        </dl>
+      </section>
+
+      <footer class="pie">
+        <div class="ancho"><strong>Clipformat</strong><span>Datos coherentes para el trabajo de oficina.</span></div>
+      </footer>
+    </main>
+
+    <!-- Mesa de trabajo -->
+    <main id="taller" hidden>
+      <div class="ancho archivo">
+        <div>
+          <h1 id="nombre-archivo"></h1>
+          <p id="datos-archivo"></p>
+          <ul id="avisos-archivo"></ul>
+        </div>
+        <div class="acciones">
+          <label id="campo-hoja" hidden>Hoja <select id="hoja"></select></label>
+          <button type="button" class="boton secundario" id="cambiar-archivo">Cambiar de archivo</button>
+        </div>
+      </div>
+
+      <section class="ancho panel" aria-labelledby="titulo-ajustes">
+        <div class="panel-cabecera">
+          <h2 id="titulo-ajustes">Ajustes</h2>
+          <div class="perfiles">Formatos preparados:
+            <button type="button" class="boton enlace" data-perfil="oficina">Oficina en España</button>
+            <button type="button" class="boton enlace" data-perfil="datos">Base de datos</button>
+          </div>
+        </div>
+        <form id="formatos" class="formatos"></form>
+        <div class="pestanas" role="tablist" aria-label="Ajustes">
+          <button type="button" role="tab" id="t-correcciones" aria-controls="p-correcciones" aria-selected="true">Correcciones <span class="cuenta" id="n-correcciones"></span></button>
+          <button type="button" role="tab" id="t-columnas" aria-controls="p-columnas" aria-selected="false" tabindex="-1">Columnas <span class="cuenta" id="n-columnas"></span></button>
+          <button type="button" role="tab" id="t-propios" aria-controls="p-propios" aria-selected="false" tabindex="-1">Mis cambios <span class="cuenta" id="n-propios"></span></button>
+          <button type="button" role="tab" id="t-avisos" aria-controls="p-avisos" aria-selected="false" tabindex="-1">Avisos <span class="cuenta" id="n-avisos"></span></button>
+        </div>
+        <div class="pestana" role="tabpanel" id="p-correcciones" aria-labelledby="t-correcciones">
+          <div class="herramientas">
+            <input type="search" id="filtro" placeholder="Buscar columna" aria-label="Buscar columna">
+            <button type="button" class="boton enlace" id="marcar-seguras">Marcar solo las seguras</button>
+            <button type="button" class="boton enlace" id="desmarcar">Desmarcar todo</button>
+          </div>
+          <div id="correcciones"></div>
+        </div>
+        <div class="pestana" role="tabpanel" id="p-columnas" aria-labelledby="t-columnas" hidden></div>
+        <div class="pestana" role="tabpanel" id="p-propios" aria-labelledby="t-propios" hidden>
+          <form id="nuevo-cambio" class="nuevo-cambio">
+            <label>Quiero <select id="tipo-cambio"></select></label>
+            <p id="ayuda-cambio" class="nota"></p>
+            <div id="campos-cambio" class="campos"></div>
+            <button class="boton">Añadir cambio</button>
+          </form>
+          <ol id="mis-cambios" class="cambios"></ol>
+        </div>
+        <div class="pestana" role="tabpanel" id="p-avisos" aria-labelledby="t-avisos" hidden></div>
+      </section>
+
+      <section class="ancho panel" aria-labelledby="titulo-resultado">
+        <div class="panel-cabecera">
+          <h2 id="titulo-resultado">Así quedará</h2>
+          <span id="estado-vista" role="status"></span>
+        </div>
+        <dl class="cifras" id="cifras"></dl>
+        <ul class="reglas" id="reglas"></ul>
+        <div class="herramientas">
+          <div class="conmutador" role="group" aria-label="Vista">
+            <button type="button" data-vista="tabla" aria-pressed="true">Filas</button>
+            <button type="button" data-vista="columnas" aria-pressed="false">Columnas</button>
+          </div>
+          <label class="casilla"><input type="checkbox" id="solo-cambios"> Solo filas con cambios</label>
+          <label class="casilla"><input type="checkbox" id="ver-antes"> Mostrar el valor anterior</label>
+        </div>
+        <div class="tabla-resultado" tabindex="0" role="region" aria-label="Vista previa"><table id="vista"></table></div>
+        <div class="paginas" id="paginas">
+          <button type="button" class="boton secundario" data-pagina="-1">Anterior</button>
+          <span id="pagina"></span>
+          <button type="button" class="boton secundario" data-pagina="1">Siguiente</button>
+        </div>
+      </section>
+
+      <div class="descargas">
+        <div class="ancho">
+          <span id="resumen-barra"></span>
+          <a class="boton secundario" data-descarga="receta">Guardar receta</a>
+          <a class="boton secundario" data-descarga="informe">Informe</a>
+          <a class="boton secundario" data-descarga="csv">CSV</a>
+          <a class="boton" data-descarga="xlsx">Descargar Excel</a>
+        </div>
+      </div>
+
+      <button type="button" class="boton flotante" id="abrir-asistente" aria-controls="asistente" aria-expanded="false">Asistente de IA <span class="sello">Pro</span></button>
+    </main>
+  </div>
+
+  <aside id="asistente" aria-labelledby="titulo-asistente" hidden>
+    <header>
+      <h2 id="titulo-asistente">Asistente <span class="sello">Pro</span></h2>
+      <button type="button" class="boton enlace" id="cerrar-asistente">Cerrar</button>
+    </header>
+    <div id="asistente-bloqueado" hidden>
+      <p><strong>Pide los cambios con tus palabras.</strong></p>
+      <p>Por ejemplo: «junta nombre y apellidos en una columna» o «borra las filas sin DNI». El asistente prepara los cambios y tú decides si se añaden.</p>
+      <p>Está incluido en el plan Pro.</p>
+      <div class="acciones">
+        <a class="boton" id="contratar-asistente" target="_blank" rel="noopener" hidden>Contratar Pro</a>
+        <button type="button" class="boton secundario" data-abrir-pro>Tengo una clave</button>
+      </div>
+    </div>
+    <div id="asistente-activo" hidden>
+      <div id="conversacion" aria-live="polite"></div>
+      <div id="sugerencias"></div>
+      <form id="chat">
+        <textarea id="peticion" rows="3" maxlength="2000" placeholder="¿Qué quieres cambiar?" aria-label="Qué quieres cambiar" required></textarea>
+        <label class="casilla"><input type="checkbox" id="compartir"> Enviar también las listas de valores de columnas que no parecen personales</label>
+        <div class="acciones">
+          <button class="boton" id="enviar">Enviar</button>
+          <button type="button" class="boton enlace" id="que-se-envia">Ver qué se envía</button>
+        </div>
+        <pre id="enviado" hidden></pre>
+      </form>
+    </div>
+  </aside>
+
+  <dialog id="dialogo-pro" aria-labelledby="titulo-pro">
+    <form id="formulario-pro">
+      <h2 id="titulo-pro">Plan Pro</h2>
+      <p id="estado-plan"></p>
+      <label>Clave de licencia <input type="password" id="clave" autocomplete="off" spellcheck="false"></label>
+      <p id="error-clave" class="error" role="alert" hidden></p>
+      <div class="acciones">
+        <button class="boton">Activar</button>
+        <button type="button" class="boton secundario" id="quitar-clave" hidden>Quitar la clave de este equipo</button>
+        <button type="button" class="boton enlace" id="cerrar-pro">Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

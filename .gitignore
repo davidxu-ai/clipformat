@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.log
+# Secretos
+.env
+# Datos reales: nunca al repositorio
+/datos/
+/ejemplo.csv
+*_corregido.*
+*_informe.xlsx
+*_receta.json

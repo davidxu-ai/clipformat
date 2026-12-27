@@ -1,0 +1,9 @@
+Nombre y apellidos;DNI;Sexo;Fecha de alta;Provincia;C.P.;Teléfono;Correo electrónico;IBAN;Cuota;Activo;Departamento;Domicilio
+GARCÍA LÓPEZ, ANA;12345678z;M;3/15/2025;Valencia;46022;600 111 222;ANA.GARCIA@EJEMPLO.ES;es9121000418450200051332;1.250€;1;Secretaría;C/ Mayor, 3
+Pérez Ruiz,  Luis;00000001-R;H;2025-04-01;València;46001;+34 600333444;luis.perez@ejemplo.es;ES91 2100 0418 4502 0005 1332;980,5;True;secretaria;Avda. del Puerto nº 12
+sanz mora, eva;00000002W;F;45901;Alacant;3005;600-555-666;eva.sanz@ejemplo.con;21000418450200051332;1100 EUR;s;Secretaría;Pza. España 1
+García López, Ana;12345678Z;mujer;24-10-25;Valencia;46022;600111222;ana.garcia@ejemplo.es;ES9121000418450200051332;1250,00;Sí;SECRETARÍA;Calle Mayor, 3
+Martín Gil, Pau;00000003A;V;3 de marzo de 2025;Castelló;12006;964 22 33 44;pau.martin@ejemplo.es;ES00 2100 0418 4502 0005 1332;875,25 €;0;Contabilidad;Ctra. Nueva 4
+Ruiz Soler, Nora;00000004G;Mujer;13/02/2025;Barcelona;8001;123;nora.ruiz@ejemplo;ES9121000418450200051332;990;False;Contabilidad;Pl. Cataluña 7
+Vidal Roca, Joan;00000005X;Hombre;pendiente;Valencia;28013;600777888;joan.vidal@ejemplo.es;;1.010,75;no;Contabilidad ;Paseo del Prado 8
+Navarro Cid, Sara;;F;01-12-25;Madrid;28013;600999000;sara.navarro@ejemplo.es;ES9121000418450200051332;N/A;n;Registro;Calle Sol 2
