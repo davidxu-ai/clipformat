@@ -5,17 +5,37 @@
 
 /* Colores: cambiar aquí cambia toda la web. */
 :root {
-  --fondo:#ffffff; --pagina:#f5f7fb; --suave:#f2f4f8; --tinta:#1d1f27; --gris:#5b6070; --linea:#e3e6ee;
-  --azul:#2456e6; --azul-fuerte:#1a43bd; --azul-suave:#eef3ff; --sobre-azul:#ffffff;
-  --marca:#ffef9e; --sobre-marca:#1d1f27; --ambar:#8a5200; --rojo:#b3261e;
-  --sombra:0 1px 3px rgb(29 31 39 / .07); --sombra-alta:0 8px 24px rgb(29 31 39 / .14);
-  --alto-barra:64px;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --fondo:#171a21; --pagina:#101217; --suave:#1f232c; --tinta:#e9ebf2; --gris:#a7adbd; --linea:#2e3340;
-          --azul:#80a5ff; --azul-fuerte:#a3bdff; --azul-suave:#1d2740; --sobre-azul:#0b1024;
-          --marca:#5c4d00; --sobre-marca:#fff2b8; --ambar:#f0b45a; --rojo:#ff9a90;
-          --sombra:none; --sombra-alta:0 8px 24px rgb(0 0 0 / .5); }
+  /* Fondos: todo blanco */
+  --fondo: #ffffff;
+  --pagina: #ffffff;
+  --suave: #ffffff;
+
+  /* Textos */
+  --tinta: #202720;
+  --gris: #747d75;
+
+  /* Bordes */
+  --linea: #eeeeee;
+
+  /* Verde: únicamente elementos con texto blanco */
+  --azul: #19b538;
+  --azul-fuerte: #196b41;
+  --azul-suave: #ffffff;
+  --sobre-azul: #ffffff;
+
+  /* Resaltados */
+  --marca: #238653;
+  --sobre-marca: #ffffff;
+
+  /* Estados */
+  --ambar: #94651b;
+  --rojo: #c13d3d;
+
+  /* Sombras muy sutiles */
+  --sombra: 0 1px 3px rgb(0 0 0 / .03);
+  --sombra-alta: 0 8px 24px rgb(0 0 0 / .06);
+
+  --alto-barra: 64px;
 }
 
 * { box-sizing:border-box; }
